@@ -86,55 +86,79 @@ if(!v.trim()){h.value='';return}h.value=v;await convert(h);if(e.value!==v&&!h.ma
 #panel #qPrint{background:linear-gradient(90deg,#0a8f4d,#0a6fc2)}
 #panel #qClear{background:linear-gradient(90deg,#d9480f,#c2255c)}
 #panel #scanBtn{background:linear-gradient(90deg,#7a3ff2,#4a2bb0)}
-#scanOv{position:fixed;inset:0;z-index:99999;background:#fff;color:#111;display:none;flex-direction:column;font-family:Roboto,Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#scanOv{position:fixed;inset:0;z-index:99999;background:#131314;color:#e3e3e3;display:none;flex-direction:column;font-family:Roboto,Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #scanOv.on{display:flex}
 #scanOv *{box-sizing:border-box}
 #scanOv .scr{display:none;flex:1;flex-direction:column;min-height:0}
 #scanOv .scr.on{display:flex}
-#scanOv .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #eceff1;min-height:58px}
-#scanOv .title{font-size:17px;font-weight:600;color:#111}
-#scanOv .ib{background:#f1f3f4;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;margin:0;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
-#scanOv .ib.sel{background:#fff3c4;color:#8a5a00}
-#scanOv .pill{background:#f1f3f4;color:#333;border:0;padding:9px 16px;border-radius:20px;font-size:14px;cursor:pointer;margin:0}
-#scanOv .pill.sel{background:#1a73e8;color:#fff}
-#scanOv .wide{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;overflow:hidden;background:#f8f9fa}
+#scanOv .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;min-height:58px}
+#scanOv .ib{background:#000;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;margin:0;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+#scanOv .ib svg{width:22px;height:22px}
+#scanOv .ib.sm{width:40px;height:40px;background:rgba(0,0,0,.8)}
+#scanOv .ib.sel{background:#fdd663;color:#3c2c00}
+#scanOv .ib.round{background:#a8c7fa;color:#041e49;width:52px;height:52px}
+#scanOv .pill{background:#303134;color:#e3e3e3;border:0;padding:9px 16px;border-radius:20px;font-size:14px;cursor:pointer;margin:0}
+#scanOv .pill.sel{background:#a8c7fa;color:#041e49}
+#scanOv .wide{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;overflow:hidden;background:#1f1f20}
 #camWrap{position:absolute;inset:0;background:#000}
 #scanVideo,#liveOv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #scanVideo{background:#000}
 #liveOv{pointer-events:none}
-#liveStatus{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;padding:8px 16px;border-radius:18px;font-size:14px;white-space:nowrap;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-#camSide{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:3;background:#fff;color:#111;border:0;border-radius:24px;padding:10px 8px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#liveStatus{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:18px;font-size:14px;white-space:nowrap;z-index:2}
+#camSide{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:3;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:24px;padding:10px 8px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 #camSide span:first-child{font-size:20px}
-#scanOv .shutter{width:76px;height:76px;border-radius:50%;border:4px solid #111;background:#fff;padding:0;margin:0 auto;display:block;cursor:pointer}
-#scanOv .shutter i{display:block;width:60px;height:60px;margin:4px;border-radius:50%;background:#111}
-#scanOv .foot{padding:10px;text-align:center;border-top:1px solid #eceff1;background:#fff}
+#scanOv .shutter{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:transparent;padding:0;margin:0 auto;display:block;cursor:pointer}
+#scanOv .shutter i{display:block;width:60px;height:60px;margin:4px;border-radius:50%;background:#fff}
+#scanOv .foot{padding:10px;text-align:center;background:#131314}
 #scanOv .btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px}
-#scanOv .big{padding:14px 22px;border-radius:24px;border:0;font-size:16px;cursor:pointer;background:#1a73e8;color:#fff;margin:0;font-weight:600}
-#scanOv .big.ghost{background:#fff;border:1.5px solid #1a73e8;color:#1a73e8}
-#scanOv .small{padding:10px 14px;border-radius:20px;border:0;font-size:14px;cursor:pointer;background:#f1f3f4;color:#111;margin:0}
-#scanOv .small.sel{background:#1a73e8;color:#fff}
-#scanOv .small.red{color:#d93025}
-#scanOv .thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;align-items:center}
-#scanOv .thumbs img{height:64px;border-radius:6px;border:2px solid transparent;cursor:pointer}
-#scanOv .thumbs img.sel{border-color:#1a73e8}
+#scanOv .big{padding:14px 22px;border-radius:24px;border:0;font-size:16px;cursor:pointer;background:#a8c7fa;color:#041e49;margin:0;font-weight:600}
+#scanOv .big.ghost{background:transparent;border:1px solid #5f6368;color:#a8c7fa;font-weight:400}
+#scanOv .small{padding:10px 14px;border-radius:20px;border:0;font-size:14px;cursor:pointer;background:#303134;color:#e3e3e3;margin:0}
+#scanOv .small.sel{background:#a8c7fa;color:#041e49}
+#scanOv .small.red{color:#f28b82}
+#scanOv .thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 0;align-items:center}
+#scanOv .thumbs img{height:62px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+#scanOv .thumbs img.sel{border-color:#a8c7fa}
+#editWrap{position:relative;display:inline-block;line-height:0}
+#editPrev{display:block;max-width:92vw;max-height:52vh;background:#fff}
+#editWrap .ovbtns{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+.tools{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;align-items:center}
+.tools .pill2{background:#303134;color:#e3e3e3;border:0;border-radius:24px;padding:12px 16px;font-size:15px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.tools .pill2 svg{width:20px;height:20px}
+.footrow{display:flex;align-items:center;gap:10px;padding:6px 12px}
+.footrow .thumbs{flex:1;min-width:0;padding:0}
+.addb{width:54px;height:66px;border-radius:12px;border:0;background:#0b3d66;color:#a8c7fa;font-size:30px;cursor:pointer;flex:0 0 auto}
+.btnrow2{display:flex;gap:12px;padding:10px 12px 18px}
+.btnrow2 .outline{flex:1;padding:16px;border-radius:30px;border:1px solid #5f6368;background:transparent;color:#a8c7fa;font-size:16px;cursor:pointer}
+.btnrow2 .primary{flex:1;padding:16px;border-radius:30px;border:0;background:#a8c7fa;color:#041e49;font-size:16px;font-weight:600;cursor:pointer}
 #cropWrap{position:relative;display:inline-block;touch-action:none;background:#000;border-radius:4px}
 #cropImg{display:block;max-width:92vw;max-height:56vh}
 #cropSvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #scanOv .hd{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:transparent;border:0;padding:0;touch-action:none;cursor:grab}
-#scanOv .hd::after{content:"";position:absolute;left:13px;top:13px;width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-#loupe{position:absolute;width:118px;height:118px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);overflow:hidden;pointer-events:none;display:none;z-index:6;background:#000}
+#scanOv .hd::after{content:"";position:absolute;left:13px;top:13px;width:22px;height:22px;border-radius:50%;background:#a8c7fa;border:3px solid #131314;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+#loupe{position:absolute;width:118px;height:118px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.6);overflow:hidden;pointer-events:none;display:none;z-index:6;background:#000}
 #loupe.on{display:block}
 #loupeC{width:100%;height:100%;display:block}
 #scanOv .filt{display:flex;gap:10px;overflow-x:auto;padding:10px}
-#scanOv .filt figure{margin:0;text-align:center;font-size:13px;flex:0 0 auto;cursor:pointer;color:#333}
+#scanOv .filt figure{margin:0;text-align:center;font-size:13px;flex:0 0 auto;cursor:pointer;color:#c4c7c5}
 #scanOv .filt img{width:84px;height:110px;object-fit:cover;border-radius:8px;border:2px solid transparent;display:block}
-#scanOv .filt figure.sel img{border-color:#1a73e8}
-#scanOv .msg{font-size:13px;color:#b06000;min-height:18px;margin-top:6px;padding:0 12px}
+#scanOv .filt figure.sel img{border-color:#a8c7fa;color:#a8c7fa}
+#scanOv .msg{font-size:13px;color:#fdd663;min-height:18px;margin-top:6px;padding:0 12px}
 #scanOv .saved{padding:8px 12px;overflow-y:auto}
-#scanOv .sitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8f9fa;border:1px solid #eceff1;border-radius:12px;padding:10px;margin-bottom:8px}
-#scanOv .sitem small{color:#5f6368}
-#scanOv input.nm{width:100%;padding:12px;border-radius:10px;border:1px solid #dadce0;background:#fff;color:#111;font-size:16px;margin:8px 0}
+#scanOv .sitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e1f20;border:1px solid #303134;border-radius:12px;padding:10px;margin-bottom:8px}
+#scanOv .sitem small{color:#9aa0a6}
+#scanOv input.nm{width:100%;padding:12px;border-radius:10px;border:1px solid #5f6368;background:#1e1f20;color:#e3e3e3;font-size:16px;margin:8px 0}
+header #links{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap;margin-top:10px}
+header #links a{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:10px 6px;font-size:12px;line-height:1.2;border-radius:10px;background:#ffd54a;color:#111;text-decoration:none;font-weight:bold}
+header #links a .li svg{width:26px;height:26px;display:block}
+footer{font-size:12px;line-height:1.5}
 @media print{#scanOv,#panel #scanBtn{display:none!important}}
+.shutrow{display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.shutrow .shutter{margin:0}
+.sideb{width:52px;height:52px;border-radius:50%;border:0;background:#303134;color:#e3e3e3;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0;flex:0 0 auto}
+.sideb svg{width:26px;height:26px}
+.sideb.prev{border:2px solid #5f6368}
+.sideb.prev img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <div id="scanOv">
  <section class="scr" id="s-cam">
@@ -146,20 +170,35 @@ if(!v.trim()){h.value='';return}h.value=v;await convert(h);if(e.value!==v&&!h.ma
    <div id="liveStatus">Position document in frame</div>
   </div>
   <div class="foot">
-   <button class="shutter" id="shutter" aria-label="Capture"><i></i></button>
-   <div class="btnrow" style="margin-top:10px"><button class="pill" id="modeManual">Manual</button><button class="pill sel" id="modeAuto">Auto capture</button><button class="pill" id="photoBtn">Photo chunein</button></div>
+   <div class="shutrow">
+    <button class="sideb" id="photoBtn" title="Gallery"></button>
+    <button class="shutter" id="shutter" aria-label="Capture"><i></i></button>
+    <button class="sideb prev" id="prevBtn" title="Saved scans"><img id="prevImg" alt=""></button>
+   </div>
+   <div class="btnrow" style="margin-top:10px"><button class="pill" id="modeManual">Manual</button><button class="pill sel" id="modeAuto">Auto capture</button></div>
    <div class="msg" id="camMsg"></div>
   </div>
   <input type="file" id="fallbackFile" accept="image/*" style="display:none">
  </section>
 
  <section class="scr" id="s-edit">
-  <div class="bar"><button class="ib" id="editX">✕</button><span id="pgCount" style="font-size:15px"></span><span></span></div>
-  <div class="wide"><img id="editPrev" alt="" style="max-width:92vw;max-height:56vh"></div>
-  <div class="thumbs" id="thumbs"></div>
-  <div class="btnrow"><button class="small" id="btnEnh">Enhance</button><button class="small" id="btnFilt">Filters</button><button class="small" id="btnCrop">Crop &amp; rotate</button><button class="small red" id="btnDel">Delete page</button></div>
-  <div class="btnrow" style="padding:6px 12px 14px"><button class="ib" id="addPg" title="Add page" style="width:54px;height:54px;background:#0b4f7a;font-size:28px">+</button><button class="big ghost" id="discardBtn" style="flex:1">Discard scan</button><button class="big" id="nextBtn" style="flex:1">Next</button></div>
- </section>
+ <div class="bar"><button class="ib" id="editX" title="Back">&#8592;</button><span id="pgCount" style="font-size:13px;color:#9aa0a6"></span><span></span></div>
+ <div class="wide"><div id="editWrap"><img id="editPrev" alt="">
+  <div class="ovbtns">
+   <button class="ib sm" id="btnRot" title="Rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+   <button class="ib sm" id="btnDel" title="Delete page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  </div>
+ </div></div>
+ <div class="tools">
+  <button class="ib round" id="btnEnh" title="Enhance">&#10022;</button>
+  <span style="width:2px;height:28px;background:#444;flex:0 0 auto"></span>
+  <button class="pill2" id="btnFilt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20 14 10M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 14l.7 1.3 1.3.7-1.3.7L19 18l-.7-1.3L17 16l1.3-.7z"/></svg>Filters</button>
+  <button class="pill2" id="btnCrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v16h16M2 6h16v16"/></svg>Crop and rotate</button>
+  <button class="pill2" id="btnClean"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M5 17l9-9 5 5-6 6H5zM14 8l3-3 4 4-3 3"/></svg>Clean</button>
+ </div>
+ <div class="footrow"><div class="thumbs" id="thumbs"></div><button class="addb" id="addPg" title="Add page">+</button></div>
+ <div class="btnrow2"><button class="outline" id="discardBtn">Discard scan</button><button class="primary" id="nextBtn">Next</button></div>
+</section>
 
  <section class="scr" id="s-crop">
   <div class="bar"><button class="ib" id="cropX">✕</button><span></span></div>
@@ -310,10 +349,11 @@ function applyFilter(cv,f){
  if(f==='original')return cv;
  const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.drawImage(cv,0,0);
  const im=x.getImageData(0,0,c.width,c.height),d=im.data,n=c.width*c.height;
- if(f==='grey'||f==='bw'){for(let i=0;i<n;i++){const g=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;d[i*4]=d[i*4+1]=d[i*4+2]=g}}
+ if(f==='grey'||f==='bw'||f==='clean'){for(let i=0;i<n;i++){const g=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;d[i*4]=d[i*4+1]=d[i*4+2]=g}}
  levels(d,n);
  if(f==='colour'){for(let i=0;i<n;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],l=0.3*r+0.59*g+0.11*b;d[i*4]=c255(l+(r-l)*1.3);d[i*4+1]=c255(l+(g-l)*1.3);d[i*4+2]=c255(l+(b-l)*1.3)}}
  if(f==='bw')bin(d,c.width,c.height);
+ if(f==='clean'){for(let i=0;i<n;i++){const v=c255((d[i*4]-60)*1.6);d[i*4]=d[i*4+1]=d[i*4+2]=v}}
  x.putImageData(im,0,0);return c;
 }
 
@@ -441,7 +481,7 @@ function renderFilters(){
  $('filtPrev').src=scaled(pv,700).toDataURL('image/jpeg',0.85);
  const row=$('filtRow');row.innerHTML='';
  const small=warp(p.small,p.corners,180);
- [['original','Original'],['auto','Auto'],['colour','Colour'],['grey','Greyscale'],['bw','B&W']].forEach(([f,label])=>{
+ [['original','Original'],['auto','Auto'],['colour','Colour'],['grey','Greyscale'],['bw','B&W'],['clean','Clean']].forEach(([f,label])=>{
   const fig=document.createElement('figure');if(f===selF)fig.className='sel';
   const im=new Image();im.src=applyFilter(small,f).toDataURL('image/jpeg',0.8);
   fig.appendChild(im);fig.appendChild(document.createTextNode(label));
@@ -491,10 +531,11 @@ async function renderSaved(){
   dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name+'.pdf';document.body.appendChild(a);a.click();a.remove()};
   const del=document.createElement('button');del.className='small red';del.textContent='Delete';
   del.onclick=async()=>{if(confirm('Ye PDF delete karein?')){await dbDel(r.id);renderSaved()}};
-  const act=document.createElement('div');act.style.display='flex';act.style.gap='6px';act.appendChild(dl);act.appendChild(del);
-  row.appendChild(info);row.appendChild(act);box.appendChild(row);
+  const act=document.createElement('div');act.style.display='flex';act.style.gap='6px';const sh=document.createElement('button');sh.className='small';sh.textContent='Share';sh.onclick=()=>{const file=new File([r.blob],r.name+'.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:r.name}).catch(()=>{});else camMsg('Share is phone mein support nahi')};act.appendChild(sh);act.appendChild(dl);act.appendChild(del);
+  if(r.thumb){const ti=new Image();ti.src=r.thumb;ti.style.cssText='width:44px;height:58px;object-fit:cover;border-radius:6px;flex:0 0 auto';row.appendChild(ti)}row.appendChild(info);row.appendChild(act);box.appendChild(row);
  });
 }
+async function renderPrev(){try{const list=await dbAll();if(!list.length)return;list.sort((a,b)=>b.id-a.id);if(list[0].thumb)$('prevImg').src=list[0].thumb}catch(e){}}
 function showSave(){
  const hasPages=pages.length>0;
  $('saveNameBox').style.display=hasPages?'block':'none';
@@ -519,7 +560,7 @@ async function savePDF(){
    pdf.addImage(fin.toDataURL('image/jpeg',0.92),'JPEG',(PW-w)/2,(PH-h)/2,w,h);
   });
   const blob=pdf.output('blob');
-  await dbPut({id:Date.now(),name,blob});
+  await dbPut({id:Date.now(),name,blob,thumb:pages[0]?pages[0].thumb:''});renderPrev();
   pages=[];cur=0;
   saveMsg('Save ho gaya: '+name+'.pdf (download list mein milega)');
   showSave();saveMsg('Save ho gaya: '+name+'.pdf (download list mein milega)');
@@ -528,13 +569,55 @@ async function savePDF(){
 }
 
 /* ---------- events ---------- */
+const IC={
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ gallery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>'
+};
+['camClose','cropX','listX'].forEach(id=>{const e=$(id);if(e)e.innerHTML=IC.x});
+['editX','filtBack','saveBack'].forEach(id=>{const e=$(id);if(e)e.innerHTML=IC.back});
+$('addPg').innerHTML=IC.plus;
+$('btnEnh').innerHTML=IC.spark;
+$('photoBtn').innerHTML=IC.gallery;
+$('camSide').querySelector('span').innerHTML=IC.cam;
+$('prevBtn').onclick=()=>showSave();
 sb.addEventListener('click',()=>{$('scanOv').classList.add('on');if(pages.length)showEdit();else startCam()});
 $('camClose').onclick=closeScanner;
 $('savedBtn').onclick=()=>showSave();
 $('torchBtn').onclick=toggleTorch;
 $('camSide').onclick=switchCam;
-$('shutter').onclick=()=>{if(!stream){$('fallbackFile').click()}else capture()};
-$('photoBtn').onclick=()=>$('fallbackFile').click();
+$('shutter').onclick=()=>{if(!stream){pickFile()}else capture()};
+function loadScript(u){return new Promise((res,rej)=>{if(window.heic2any)return res();const x=document.createElement('script');x.src=u;x.onload=res;x.onerror=rej;document.head.appendChild(x)})}
+function loadImgEl(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url})}
+async function fileToCanvas(f){
+ try{const bmp=await createImageBitmap(f);return toCanvas(bmp,bmp.width,bmp.height)}catch(e){}
+ try{const im=await loadImgEl(URL.createObjectURL(f));return toCanvas(im,im.naturalWidth,im.naturalHeight)}catch(e){}
+ try{
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+  const out=await window.heic2any({blob:f,toType:'image/jpeg',quality:0.92});
+  const bl=Array.isArray(out)?out[0]:out;
+  const bmp=await createImageBitmap(bl);return toCanvas(bmp,bmp.width,bmp.height);
+ }catch(e){}
+ return null;
+}
+function pickFile(){
+ const inp=document.createElement('input');inp.type='file';
+ inp.accept='image/*,.heic,.heif,.webp,.bmp,.tif,.tiff,.avif,.gif,.jfif,.png,.jpg,.jpeg';
+ inp.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+ document.body.appendChild(inp);
+ inp.onchange=async()=>{
+  const f=inp.files&&inp.files[0];inp.remove();if(!f)return;
+  camMsg('Photo khul rahi hai…');
+  const c=await fileToCanvas(f);
+  if(!c){camMsg('Ye file read nahi ho payi, dusri photo chunein');return}
+  camMsg('');$('scanOv').classList.add('on');addPage(c);
+ };
+ inp.click();
+}
+$('photoBtn').onclick=pickFile;
 $('modeManual').onclick=()=>{mode='manual';$('modeManual').classList.add('sel');$('modeAuto').classList.remove('sel')};
 $('modeAuto').onclick=()=>{mode='auto';$('modeAuto').classList.add('sel');$('modeManual').classList.remove('sel')};
 $('fallbackFile').onchange=e=>{
@@ -545,6 +628,8 @@ $('fallbackFile').onchange=e=>{
 
 $('editX').onclick=closeScanner;
 $('btnFilt').onclick=openFilter;
+$('btnRot').onclick=()=>{const p=pages[cur];p.raw=rotateCv(p.raw);p.small=rotateCv(p.small);p.corners=detectQuad(p.small)||fullC();refreshPage(p);showEdit()};
+$('btnClean').onclick=()=>{const p=pages[cur];p.filter='clean';refreshPage(p);showEdit()};
 $('btnEnh').onclick=()=>{const p=pages[cur];p.filter=p.filter==='auto'?'original':'auto';refreshPage(p);showEdit()};
 $('btnCrop').onclick=openCrop;
 $('btnDel').onclick=()=>{pages.splice(cur,1);if(!pages.length){startCam();return}cur=Math.max(0,cur-1);showEdit()};
@@ -583,9 +668,19 @@ $('rotBtn').onclick=()=>{const p=pages[cur];p.raw=rotateCv(p.raw);p.small=rotate
 $('cropX').onclick=()=>showEdit();
 $('cropApply').onclick=()=>{refreshPage(pages[cur]);showEdit()};
 
+(function(){
+ const I={
+  apply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>',
+  status:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M4 7h6M4 12h4M4 17h6"/></svg>',
+  cert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg>'
+ };
+ const L=[['ऑनलाइन अप्लाई',I.apply],['आवेदन स्थिति',I.status],['डाउनलोड',I.cert]];
+ document.querySelectorAll('#links a').forEach((a,i)=>{const x=L[i];if(!x)return;a.innerHTML='<span class="li">'+x[1]+'</span><span>'+x[0]+'</span>'});
+})();
 $('saveBack').onclick=()=>{pages.length?showEdit():startCam()};
 $('saveBtn').onclick=savePDF;
 $('newScanBtn').onclick=()=>startCam();
+renderPrev();
 })();
 </script>
 </body></html>
